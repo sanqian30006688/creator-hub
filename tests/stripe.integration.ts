@@ -133,6 +133,7 @@ test('locked quote → paid once → reserve concurrently → recover response l
     stripe: {
       checkout: { sessions: { retrieve: async () => session } },
       charges: { retrieve: async () => charge },
+      disputes: { list: async () => ({ has_more: false, data: [{ status: 'needs_response' }] }) },
       v2: {
         core: {
           accounts: {

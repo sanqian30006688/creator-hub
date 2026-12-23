@@ -16,6 +16,13 @@ type Kind = 'payout' | 'refund' | 'recovery'
 async function freeze(row: StripeCheckout) {
   await db().stripeCheckout.update({ where: { id: row.id }, data: { blocked: true } })
 }
+// charge.disputed stays true after a dispute closes, so read the disputes
+// themselves. An open, lost, appealed or unlisted dispute still counts.
+async function contested(c: Connection, ch: Stripe.Charge) {
+  if (!ch.disputed) return false
+  const disputes = await c.stripe.disputes.list({ charge: ch.id, limit: 100 })
+  return disputes.has_more || disputeOutcome(disputes.data) !== 'released'
+}
 export async function verifyCharge(c: Connection, row: StripeCheckout) {
   const ch = await currentCharge(c, row)
   const refunds = await db().stripeMove.findMany({
@@ -23,12 +30,12 @@ export async function verifyCharge(c: Connection, row: StripeCheckout) {
   })
   const paid = refunds.filter((x) => x.state === 'success').reduce((s, x) => s + x.usd, 0)
   const pending = refunds.some((x) => x.state === 'pending')
-  if (ch.disputed || (!pending && ch.amount_refunded !== paid)) await freeze(row)
+  if ((await contested(c, ch)) || (!pending && ch.amount_refunded !== paid)) await freeze(row)
 }
 
-// Stripe keeps charge.disputed true after a dispute closes, so release is a
-// separate operator step: every dispute closed without the brand keeping the
-// money, and recorded refunds match the charge again.
+// verifyCharge only freezes. Lifting the freeze is a separate operator step:
+// every dispute closed without the brand keeping the money, and recorded
+// refunds match the charge again.
 export async function release(c: Connection, id: string, version: number, actor: string) {
   await allowMovement(c)
   const row = await db().stripeCheckout.findUniqueOrThrow({ where: { campaignId: id } })

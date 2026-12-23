@@ -17,6 +17,7 @@ async function main() {
     checkout: () => stripe.checkout.sessions.list({ limit: 1 }),
     refund: () => stripe.refunds.list({ limit: 1 }),
     charges: () => stripe.charges.list({ limit: 1 }),
+    disputes: () => stripe.disputes.list({ limit: 1 }),
     intents: () => stripe.paymentIntents.list({ limit: 1 }),
     transfers: () => stripe.transfers.list({ limit: 1 }),
     recipient: () =>

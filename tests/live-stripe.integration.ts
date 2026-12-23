@@ -8,7 +8,14 @@ import { creatorOnboarding } from '../src/server/stripe/onboarding'
 import { approve, assign } from '../src/server/stripe/live'
 import { checkout, group, syncPayment } from '../src/server/stripe/checkout'
 import { globalRoute } from '../src/domain/global-regions'
-import { bankDecision, syncBank, verifyCharge, settle, reserve } from '../src/server/stripe/moves'
+import {
+  bankDecision,
+  syncBank,
+  verifyCharge,
+  settle,
+  release,
+  reserve,
+} from '../src/server/stripe/moves'
 import { digest } from '../src/server/http'
 import { finance } from '../src/server/finance'
 import { POST } from '../src/app/api/stripe/webhook/route'
@@ -154,6 +161,7 @@ for (const paymentCase of ['usd', 'gbp', 'eur', 'hkd', 'HK', 'SG', 'NZ'])
     let createdAccounts = 0,
       links = 0
     let native = false
+    let disputes: { id: string; status: string; amount: number }[] = []
     let active = false,
       transferred = 0
     let payment: Record<string, unknown> = {}
@@ -401,6 +409,12 @@ for (const paymentCase of ['usd', 'gbp', 'eur', 'hkd', 'HK', 'SG', 'NZ'])
           },
         },
         charges: { retrieve: async () => charge },
+        disputes: {
+          list: async ({ charge: ref }: { charge: string }) => {
+            assert.equal(ref, charge.id)
+            return { has_more: false, data: disputes }
+          },
+        },
         // A shared account also holds another business's income, which must stay on the balance.
         balance: {
           retrieve: async () => ({
@@ -548,14 +562,24 @@ for (const paymentCase of ['usd', 'gbp', 'eur', 'hkd', 'HK', 'SG', 'NZ'])
     process.env.ENABLE_STRIPE_TRANSFERS = 'true'
     if (bank && currency !== 'gbp')
       await assert.rejects(reserve(c, id, await version(), itemId, 'payout'), /汇率/)
-    const move = await reserve(
-      c,
-      id,
-      await version(),
-      itemId,
-      'payout',
-      bank && currency !== 'gbp' ? '0.78' : undefined,
-    )
+    const pay = async () =>
+      reserve(c, id, await version(), itemId, 'payout', bank && currency !== 'gbp' ? '0.78' : undefined)
+    const check = async () => {
+      const current = await db.stripeCheckout.findUniqueOrThrow({ where: { campaignId: id } })
+      await verifyCharge(c, current)
+      return (await db.stripeCheckout.findUniqueOrThrow({ where: { campaignId: id } })).blocked
+    }
+    // Stripe leaves charge.disputed true after a win. Once the operator releases
+    // the order, later checks must let the payout through.
+    charge.disputed = true
+    disputes = [{ id: 'du_' + paymentCase, status: 'under_review', amount: 100000 }]
+    await assert.rejects(pay(), /暂停/)
+    await assert.rejects(release(c, id, await version(), 'operator'), /尚未结束/)
+    disputes[0].status = 'won'
+    assert.equal(await check(), true)
+    await release(c, id, await version(), 'operator')
+    assert.equal(await check(), false)
+    const move = await pay()
     const preview = await settle(c, move)
     if (bank) {
       assert(preview && !preview.funded && preview.bank.includes('1234'))
@@ -605,10 +629,17 @@ for (const paymentCase of ['usd', 'gbp', 'eur', 'hkd', 'HK', 'SG', 'NZ'])
       }
       assert.equal(transferred, 0)
     } else assert.equal(transferred, 1)
-    charge.disputed = true
-    await verifyCharge(c, await db.stripeCheckout.findUniqueOrThrow({ where: { campaignId: id } }))
-    assert.equal(
-      (await db.stripeCheckout.findUniqueOrThrow({ where: { campaignId: id } })).blocked,
-      true,
-    )
+    // A second dispute, an appeal or a reversed decision freezes the order again.
+    const second = { id: 'du_second', status: 'needs_response', amount: 5000 }
+    for (const list of [
+      [disputes[0], second],
+      [{ ...disputes[0], status: 'appeal_needs_response' }],
+      [{ ...disputes[0], status: 'lost' }],
+      [],
+    ]) {
+      await db.stripeCheckout.update({ where: { campaignId: id }, data: { blocked: false } })
+      disputes = list
+      assert.equal(await check(), true)
+      await assert.rejects(release(c, id, await version(), 'operator'))
+    }
   })

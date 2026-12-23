@@ -43,6 +43,7 @@ test('Only fully closed disputes without a loss release a frozen order', () => {
   assert.equal(disputeOutcome([]), 'none')
   assert.equal(disputeOutcome([{ status: 'under_review' }]), 'open')
   assert.equal(disputeOutcome([{ status: 'warning_needs_response' }]), 'open')
+  assert.equal(disputeOutcome([{ status: 'won' }, { status: 'appeal_under_review' }]), 'open')
   assert.equal(disputeOutcome([{ status: 'won' }, { status: 'warning_closed' }]), 'released')
   assert.equal(disputeOutcome([{ status: 'won' }, { status: 'lost' }]), 'lost')
   assert.equal(disputeOutcome([{ status: 'lost' }, { status: 'needs_response' }]), 'open')

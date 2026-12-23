@@ -78,7 +78,6 @@ pnpm backup demo && pnpm backup:verify demo
 
 ## 已知问题
 
-- 争议胜诉并解除冻结后，下一次核对会把这笔订单再次冻结，后台无法继续分账。原因是 Stripe 的 `charge.disputed` 在结案后仍为 `true`，位置在 `src/server/stripe/moves.ts` 的 `verifyCharge`。不会多付或错付。
 - 每日对账由后台任务执行。后台任务缺少正式 Stripe 配置时会直接跳过，没有提示。
 - 登录等接口有全站总量上限，遇到集中请求会连正常用户一起拦住。开放前请在 Cloudflare 配置限速。
 - 达人资料的保存期限大多靠人工检查执行，没有自动清理任务。
