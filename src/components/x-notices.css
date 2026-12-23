@@ -1,0 +1,97 @@
+.xNotice {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.xDesk .xNotice {
+  margin: 18px 0;
+}
+.xDesk .xNotice h3,
+.xDesk .xNotice p,
+.clientOrders .xNotice p,
+.xNotice small {
+  margin: 0;
+}
+.xNotice h3 {
+  font-size: 16px;
+  gap: 8px;
+  margin: 0;
+}
+.xNotice .flexrow,
+.xNotice .line {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.xDesk h2 span,
+.xNotice h3 svg {
+  color: var(--accent);
+}
+.xNotice .xOn {
+  font-size: 13px;
+  color: var(--mint);
+}
+.xNotice .form {
+  gap: 12px;
+}
+.xRow {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+.xNotice .xRow > .link {
+  justify-self: start;
+}
+.xQuote {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  min-width: 0;
+}
+.xQuote code,
+.xMessage {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.8;
+}
+.xNotice .xQuote code {
+  font-size: 13px;
+  color: var(--text);
+}
+.xNotice .link {
+  font-size: 13px;
+}
+.xNotice :is(input, select) {
+  min-width: 0;
+  width: 100%;
+}
+.xNotice label {
+  min-width: 0;
+}
+@media print {
+  .xNotice {
+    display: none;
+  }
+}
+.xInvite {
+  max-width: 530px;
+  margin: 12vh auto 0;
+}
+.xInvite .xNotice {
+  padding: clamp(18px, 5vw, 32px);
+  gap: 20px;
+}
+.xInvite .xNotice p {
+  margin: 0;
+}
+.xInvite .xQuote {
+  justify-items: stretch;
+}
+.xInvite .primary {
+  justify-content: center;
+}

@@ -1,0 +1,16 @@
+allowBuilds:
+  '@prisma/engines': true
+  prisma: true
+  esbuild: true
+  sharp: true
+  '@embedded-postgres/darwin-arm64': true
+  '@embedded-postgres/linux-x64': true
+  '@embedded-postgres/darwin-x64': true
+  '@embedded-postgres/linux-arm64': true
+  '@tailwindcss/oxide': true
+
+# GHSA-7589-6fvf-x4pw. Remove when Prisma no longer pins effect 3.20.0.
+overrides:
+  '@prisma/config@7.10.1>effect': '3.22.1'
+  # GHSA-f763-mv98-7rv9. Only the Prisma CLI pulls it in. Remove when Prisma ships 3.25.0 or later.
+  'prisma@7.10.1>mysql2': '^3.25.0'

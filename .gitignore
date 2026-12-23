@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.local/
+src/generated/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+*.log
+.DS_Store
+.wrangler/
+.dev.vars*

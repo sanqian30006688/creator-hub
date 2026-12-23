@@ -1,0 +1,15 @@
+{
+  "name": "creator-hub-notify",
+  "main": "mail.ts",
+  // Base64 SPKI public half of the Ed25519 key the web server signs with (see docs/EMAIL.md).
+  "vars": { "PUBLIC_KEY": "" },
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  // The three values below follow src/domain/brand.ts.
+  "routes": [{ "pattern": "app.example.com/_notify/v1", "zone_name": "example.com" }],
+  "send_email": [{ "name": "NOTIFY", "allowed_sender_addresses": ["notify@example.com"] }],
+  "durable_objects": { "bindings": [{ "name": "LEDGER", "class_name": "Ledger" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ledger"] }],
+  "observability": { "enabled": false },
+}

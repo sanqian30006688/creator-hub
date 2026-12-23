@@ -1,0 +1,417 @@
+.admin {
+  max-width: 960px;
+  padding: 38px 0 80px;
+  overflow-wrap: anywhere;
+}
+.login {
+  max-width: 420px;
+  margin: 7vh auto;
+  text-align: center;
+  padding: 32px;
+}
+.login p {
+  margin: 0;
+}
+.adminlabel {
+  color: var(--muted);
+}
+.demoNotice {
+  margin: 20px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.admin .notice {
+  border: 1px solid #305047;
+  background: #172522;
+  border-radius: 8px;
+  color: #8ddbc4;
+  padding: 12px;
+  margin-bottom: 16px;
+}
+.admin .orderTools {
+  margin: 26px 0 18px;
+}
+.admin .field {
+  width: auto;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+.admin .listItem {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  gap: 22px;
+  padding: 18px 22px;
+}
+.listItem > span:first-child {
+  flex: 1;
+}
+.listItem > span:not(.chip) {
+  min-width: 105px;
+}
+a.listItem:hover {
+  border-color: #665497;
+}
+.admin .sub,
+.admin details {
+  margin-top: 16px;
+}
+.admin summary {
+  cursor: pointer;
+  color: var(--accent);
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+.admin form + .flexrow {
+  margin-top: 8px;
+}
+@media (max-width: 680px) {
+  .adminlabel {
+    display: none;
+  }
+  .admin .listItem {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .listItem > span:first-child {
+    flex-basis: 100%;
+  }
+  .admin .pair {
+    grid-template-columns: 1fr;
+  }
+  .admin .field {
+    max-width: 58%;
+  }
+  .admin .primary,
+  .admin .secondary {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .admin .toast {
+    white-space: normal;
+    width: 90%;
+  }
+}
+.services {
+  margin: 20px 0;
+  padding: 16px 20px 4px;
+  background: linear-gradient(110deg, #211c32, #161622 78%);
+  border: 1px solid #38314b;
+  border-radius: 14px;
+}
+.services summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.services p {
+  font-size: 13px;
+}
+.services .line,
+.admin .flexrow {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.services .note {
+  background: #12121d;
+}
+.admin .listItem small {
+  display: block;
+  margin-top: 5px;
+}
+
+.quotePanel,
+.quoteArchive {
+  border-top: 1px solid var(--line);
+  margin-top: 22px;
+  padding-top: 20px;
+}
+.quotePanel .line,
+.historyEntry {
+  flex-wrap: wrap;
+}
+.quoteTitle h3,
+.quoteTitle small,
+.quotePanel .link,
+.quoteWarning {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.quoteTitle h3 {
+  margin: 0;
+  font-size: 17px;
+}
+.quoteTitle svg {
+  color: var(--accent);
+}
+.quoteGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+.quoteInputs {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.quoteInputs fieldset {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+.quoteInputs legend {
+  padding-right: 12px;
+  margin: 4px 0 9px;
+  font-weight: 600;
+}
+.form .quoteInputs .quoteAmount {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.4px;
+}
+.form .quoteInputs input:read-only {
+  color: var(--mint);
+  background: #131c1b;
+}
+.quoteInputs .link {
+  font-size: 13px;
+}
+.quoteInputs .link:disabled {
+  opacity: 1;
+  color: var(--mint);
+}
+.purchaseGrid,
+.quoteParams {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.quoteParams {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0;
+}
+.form .purchaseGrid label,
+.form .quoteParams label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #c4c3d5;
+  font-size: 13px;
+}
+.quoteSummary {
+  background: linear-gradient(130deg, #211d32, #181821 58%);
+  border: 1px solid #38324c;
+  border-radius: 14px;
+  padding: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.quoteSummary .line {
+  flex-wrap: wrap;
+}
+.quoteNet {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 4px 0 12px;
+}
+.quoteNet strong {
+  font-size: 30px;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+.quoteNet strong:not(.error) {
+  color: var(--mint);
+}
+.quoteNet span {
+  color: #c9c5d8;
+  font-size: 13px;
+}
+.quoteBar {
+  height: 7px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  margin: 12px 0 16px;
+}
+.quoteBar i {
+  background: #9881e4;
+}
+.quoteBar i:nth-child(2) {
+  background: #706987;
+}
+.quoteBar i:nth-child(3) {
+  background: var(--mint);
+}
+.quoteSummary dl > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 9px 0;
+}
+.quoteSummary dt {
+  font-size: 13px;
+  color: #b5b0c7;
+}
+.quoteSummary dd {
+  text-align: right;
+  font-weight: 550;
+}
+.quoteSummary dl > div:nth-last-child(2) {
+  border-top: 1px solid #393745;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.quoteSummary dl > div:last-child {
+  margin-bottom: 0;
+}
+.quoteSummary dl > div:last-child dt,
+.quoteSummary dl > div:last-child dd {
+  color: var(--accent);
+  font-weight: 600;
+}
+.quoteSummary > small,
+.quoteArchive > small {
+  display: block;
+  margin-top: 12px;
+}
+.quoteWarning {
+  color: #ffd58b;
+  font-size: 13px;
+}
+.quoteWarning.error {
+  background: #381e29;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: #ffb6bc;
+  margin-top: 14px;
+}
+.admin .quoteSettings {
+  margin-top: 0;
+}
+.quoteSettings .secondary[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: #675197;
+  background: #302341;
+}
+.admin .quoteHistory {
+  margin: 0;
+}
+.admin .quoteHistory summary {
+  padding: 0;
+  border: 0;
+}
+.quoteHistory > div {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.quoteArchive h3 {
+  margin: 0 0 12px;
+}
+@media (max-width: 800px) {
+  .quoteGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .quoteParams {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quoteSummary {
+    padding: 16px;
+  }
+  .quotePanel .line > .primary {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .quoteParams {
+    grid-template-columns: 1fr;
+  }
+  .quoteNet strong {
+    font-size: 26px;
+  }
+}
+
+.admin .listItem.creatorEntry > .identity {
+  flex: 1;
+  min-width: 130px;
+}
+.creatorEntry input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.creatorEntry.chosen {
+  border-color: #6954a4;
+  background: #1a1828;
+}
+.batchPanel {
+  margin: 16px 0;
+}
+.batchPanel .line {
+  flex-wrap: wrap;
+}
+.batchPanel h3,
+.reportEditor h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.batchPanel h3 svg,
+.reportEditor h3 svg {
+  color: var(--accent);
+}
+.batchFilters,
+.reportInputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.batchFilters {
+  margin: 16px 0;
+}
+.admin .batchFilters .field {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.batchPreview {
+  overflow: auto;
+  max-height: 35vh;
+  overflow-wrap: anywhere;
+  color: #bcbace;
+  font-size: 13px;
+}
+.batchPreview div {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reportEditor {
+  margin-top: 15px;
+  background: var(--surface);
+  padding: 18px;
+  border-radius: 12px;
+}
+.reportEditor .ack {
+  align-items: flex-start;
+}
+.reportEditor .ack input {
+  margin-top: 4px;
+}
+@media (max-width: 680px) {
+  .admin .listItem.creatorEntry > .identity {
+    flex-basis: 72%;
+  }
+  .batchFilters,
+  .reportInputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .batchPanel,
+  .reportEditor {
+    padding: 13px;
+  }
+}

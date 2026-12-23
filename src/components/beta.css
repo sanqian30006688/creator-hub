@@ -1,0 +1,153 @@
+.betaHome {
+  max-width: 800px;
+  padding: 36px 0 80px;
+}
+.betaCard {
+  margin: 36px auto;
+  max-width: 472px;
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+.betaCard h1,
+.betaCard h2,
+.betaCard p {
+  margin: 0;
+}
+.betaCard h1 {
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.betaCard > svg,
+.controlHub h3 svg {
+  color: var(--mint);
+}
+.betaCard .otpCode {
+  align-self: center;
+  max-width: 100%;
+  border-radius: 10px;
+}
+.betaCard code,
+.controlHub code {
+  user-select: all;
+  overflow-wrap: anywhere;
+  color: var(--mint);
+  font: 14px/1.6 monospace;
+}
+.betaCard p,
+.controlHub p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.betaHint {
+  padding: 14px 16px;
+  border-left: 3px solid var(--mint);
+  background: color-mix(in srgb, var(--mint) 6%, transparent);
+  border-radius: 6px;
+}
+.betaHint strong {
+  color: var(--mint);
+}
+.backupCodes {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+}
+.controlHub .hubRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.controlHub .hubRow > div {
+  min-width: 0;
+  flex: 1 1 190px;
+}
+.controlHub small {
+  color: var(--muted);
+  display: block;
+  margin-top: 5px;
+}
+.controlHub .meter {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--mint);
+}
+.controlHub .warn {
+  color: #ffbc87;
+}
+.controlHub h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.controlHub .hubGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.controlHub .hubGrid > .box {
+  min-width: 0;
+}
+@media (max-width: 680px) {
+  .controlHub .hubGrid {
+    grid-template-columns: 1fr;
+  }
+  .betaCard {
+    padding: 20px;
+    margin: 20px auto;
+  }
+  .admin .adminTabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin .line {
+    flex-wrap: wrap;
+  }
+  .betaCard input,
+  .admin input,
+  .admin select,
+  .admin textarea {
+    font-size: 16px;
+  }
+  .controlHub .hubRow > button {
+    max-width: 100%;
+  }
+}
+.mailSettings {
+  border-block: 1px solid var(--line);
+  padding: 20px 0;
+}
+.mailSettings h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.mailSettings svg,
+.mailSettings [role='status'] {
+  color: var(--mint);
+}
+.mailSettings small,
+.mailConsent span {
+  line-height: 1.65;
+}
+.betaCard label.mailConsent {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.betaCard .mailConsent input {
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  flex: none;
+  accent-color: var(--mint);
+}

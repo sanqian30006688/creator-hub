@@ -1,0 +1,747 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Source {
+  DEMO
+  DIRECT
+  X_API
+}
+
+enum Niche {
+  AI_CODING
+  OPEN_SOURCE_RESEARCH
+  AI_MEDIA
+  AI_AGENTS
+  AI_NEWS_TOOLS
+  INDIE_HACKER
+  PRODUCTIVITY
+  TECH
+  LIFESTYLE
+  GAMES
+  BUSINESS
+  FASHION
+  FOOD
+  TRAVEL
+  SPORTS
+  ART
+  CULTURE
+  PHOTO
+  LEARNING
+  FINANCE
+  AUTO
+  PETS
+  FAMILY
+  BOOKS
+  WEB3
+  OTHER
+}
+
+enum OrderStatus {
+  PENDING
+  QUOTING
+  PAID
+  LIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ItemStatus {
+  SELECTED
+  CONTACTED
+  CONFIRMED
+  PUBLISHED
+  VERIFIED
+  DROPPED
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  PAUSED
+  PARTIAL
+  SUCCEEDED
+  FAILED
+}
+
+model Creator {
+  id                  String    @id @default(cuid())
+  publicId            String    @unique @default(uuid())
+  source              Source
+  sourceRef           String
+  rights              Json
+  rightsUntil         DateTime?
+  xUserId             String?   @unique
+  username            String?
+  name                String?
+  avatarUrl           String?
+  bio                 String?
+  followersCount      BigInt?
+  verifiedType        String?
+  pinnedPostId        String?
+  pinKnown            Boolean   @default(false)
+  primaryLanguage     String    @default("other")
+  niches              Niche[]   @default([])
+  contentStyle        String?
+  bestForProducts     String[]  @default([])
+  audienceSummary     String?
+  isActive            Boolean   @default(false)
+  contactEmail        String?
+  contactTelegram     String?
+  verifiedPriceUsd    Int?
+  publicPriceUsd      Int?
+  priceValidUntil     DateTime?
+  estimatedMinUsd     Int?
+  estimatedMaxUsd     Int?
+  trueMedianViews     BigInt?
+  bookmarkRate        Float?
+  engagementRate      Float?
+  adDensityRatio      Float?
+  baitTweetRatio      Float?
+  realEngagementScore Int?
+  audit               Json?
+  lastTweetId         String?
+  lastSyncedAt        DateTime?
+  lastAnalyzedAt      DateTime?
+  lastSampledAt       DateTime?
+  version             Int       @default(1)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+  posts               Tweet[]
+  items               CampaignItem[]
+  xSubscription       XSubscription?
+
+  @@unique([source, sourceRef])
+  @@index([isActive, realEngagementScore])
+  @@index([isActive, trueMedianViews])
+  @@index([source, isActive, lastSyncedAt])
+  @@index([niches], type: Gin)
+}
+
+model Tweet {
+  id                String       @id
+  creatorId         String
+  creator           Creator      @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  text              String?
+  conversationId    String?
+  publishedAt       DateTime
+  isOriginal        Boolean?
+  isVisible         Boolean      @default(true)
+  impressionCount   BigInt?
+  likeCount         BigInt?
+  replyCount        BigInt?
+  retweetCount      BigInt?
+  quoteCount        BigInt?
+  bookmarkCount     BigInt?
+  metricsAt         DateTime?
+  paidPartnership   Boolean?
+  isBaitTweet       Boolean?
+  isSponsoredAd     Boolean?
+  classifiedAt      DateTime?
+  sampledAt         DateTime?
+  evidence          Json?
+  replies           TweetReply[]
+
+  @@index([creatorId, publishedAt(sort: Desc)])
+}
+
+model TweetReply {
+  id          String   @id
+  tweetId     String
+  tweet       Tweet    @relation(fields: [tweetId], references: [id], onDelete: Cascade)
+  text        String?
+  publishedAt DateTime
+  sampleId    String
+  quality     String?
+  evidence    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([tweetId, sampleId])
+}
+
+model MatchRun {
+  id          String   @id @default(uuid())
+  sessionHash String
+  productHash String
+  product     Json
+  ranked      Json
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model CampaignOrder {
+  stripeLive         Boolean        @default(false)
+  id                 String         @id @default(cuid())
+  orderNo            String         @unique
+  idempotencyKey     String         @unique @db.Uuid
+  requestHash        String
+  brandName          String
+  productUrl         String?
+  productSummary     String?
+  contactEmail       String
+  contactTwitter     String?
+  targetBudgetUsd    Int
+  launchDate         DateTime?      @db.Date
+  acceptManualQuote  Boolean        @default(false)
+  status             OrderStatus    @default(PENDING)
+  quotedTotalUsd     Int?
+  quoteApprovalRef   String?
+  stripePaymentLink  String?
+  paymentRef         String?        @unique
+  paidAmountUsd      Int?
+  paidAt             DateTime?
+  confirmedBy        String?
+  holdReason         String?
+  adminNotes         String?
+  version            Int            @default(1)
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
+  completedAt        DateTime?
+  items              CampaignItem[]
+  memberId           String?
+  access             OrderAccess?
+  financeEvents      FinanceEvent[]
+  request            StoreRequest?
+  xSubscription      XSubscription?
+  notices            XNotice[]
+  stripeCheckout     StripeCheckout?
+
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model FinanceEvent {
+  id             String        @id @default(cuid())
+  campaign       CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  campaignId     String
+  orderVersion   Int
+  kind           String
+  externalKey    String?       @unique
+  documentNumber String?       @unique
+  data           Json
+  createdAt      DateTime      @default(now())
+
+  @@unique([campaignId, orderVersion])
+}
+
+model OrderAccess {
+  campaignId String        @id
+  campaign   CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  codeHash   String
+  grants     OrderGrant[]
+}
+
+model OrderGrant {
+  sessionHash String
+  campaignId  String
+  access      OrderAccess @relation(fields: [campaignId], references: [campaignId], onDelete: Cascade)
+  expiresAt   DateTime
+
+  @@id([sessionHash, campaignId])
+  @@index([expiresAt])
+  @@index([campaignId])
+}
+
+model CampaignItem {
+  id                 String        @id @default(cuid())
+  campaignId         String
+  campaign           CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  creatorId          String
+  creator            Creator       @relation(fields: [creatorId], references: [id], onDelete: Restrict)
+  selectionSnapshot  Json
+  aiMatchReason      String?
+  collaborationForm  String?
+  offerMinUsd        Int?
+  offerMaxUsd        Int?
+  agreedPriceUsd     Int?
+  generatedDm        String?
+  generatedBrief     Json?
+  editedAt           DateTime?
+  publishedTweetUrl  String?
+  deliveryStatus     ItemStatus    @default(SELECTED)
+  scheduledFor       DateTime?     @db.Date
+  outreach           Outreach[]
+  reports            DeliveryReport[]
+  version            Int           @default(1)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@unique([campaignId, creatorId])
+  @@index([creatorId])
+}
+
+model DeliveryReport {
+  id          String       @id @default(cuid())
+  itemId      String
+  item        CampaignItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemVersion Int
+  measuredOn  DateTime     @db.Date
+  impressions BigInt
+  likes       BigInt?
+  replies     BigInt?
+  reposts     BigInt?
+  bookmarks   BigInt?
+  shareLink   Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+
+  @@unique([itemId, itemVersion])
+}
+
+enum ContactChannel {
+  X_DM
+  EMAIL
+  TELEGRAM
+  OTHER
+}
+
+enum OutreachKind {
+  SENT
+  FOLLOW_UP
+  INTERESTED
+  NEGOTIATING
+  DECLINED
+}
+
+model Outreach {
+  id           String         @id @default(cuid())
+  itemId       String
+  item         CampaignItem   @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  itemVersion  Int
+  kind         OutreachKind
+  channel      ContactChannel
+  note         String?        @db.VarChar(500)
+  followUpDate DateTime?      @db.Date
+  createdAt    DateTime       @default(now())
+
+  @@unique([itemId, itemVersion])
+}
+
+model Job {
+  id               String     @id @default(cuid())
+  kind             String
+  idempotencyKey   String     @unique
+  requestHash      String
+  parentId         String?
+  targetId         String?
+  status           JobStatus  @default(QUEUED)
+  attempts         Int        @default(0)
+  checkpoint       Json?
+  maxCostMicros    BigInt
+  spentMicros      BigInt     @default(0)
+  lastErrorCode    String?
+  leaseUntil       DateTime?
+  nextRunAt        DateTime   @default(now())
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  @@index([status, nextRunAt])
+  @@index([parentId, status])
+}
+
+model BudgetDay {
+  day              DateTime @db.Date
+  provider         String
+  capMicros        BigInt
+  reservedMicros   BigInt   @default(0)
+  spentMicros      BigInt   @default(0)
+
+  @@id([day, provider])
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  entityType  String
+  entityId    String
+  actor       String
+  action      String
+  details     Json
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+}
+
+model AdminSession {
+  tokenHash   String   @id
+  actor       String
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model BetaInvite {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  label     String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  claimedAt DateTime?
+  revokedAt DateTime?
+  member    Member?
+}
+
+model Member {
+  id           String    @id @default(cuid())
+  identityHash String    @unique
+  provider     String
+  label        String
+  inviteId     String?   @unique
+  invite       BetaInvite? @relation(fields: [inviteId], references: [id])
+  seedCipher   String
+  lastStep     Int
+  backups      String[]
+  disabledAt   DateTime?
+  createdAt    DateTime  @default(now())
+  sessions     BetaSession[]
+  store        CreatorStore?
+  mail         MailSubscription?
+  purchases    SmallOrder[]
+  feedback     Feedback[]
+}
+
+model LoginFlow {
+  xHandle      String?
+  tokenHash    String   @id
+  provider     String
+  stateHash    String?
+  identityHash String?
+  inviteHash   String?
+  sealed       String?
+  expiresAt    DateTime
+  @@index([expiresAt])
+}
+
+model BetaSession {
+  xHandle   String?
+  tokenHash String   @id
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+model Feedback {
+  id        String   @id @default(cuid())
+  memberId  String
+  member    Member   @relation(fields: [memberId], references: [id])
+  category  String
+  message   String
+  state     String   @default("OPEN")
+  response  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([memberId, createdAt])
+}
+
+model Protection {
+  id           String  @id @default("site")
+  inviteOnly   Boolean @default(false)
+  freeze       Boolean @default(false)
+  pauseBilling Boolean @default(false)
+  version      Int     @default(1)
+}
+
+model ServiceCall {
+  id           String   @id @default(cuid())
+  provider     String
+  kind         String
+  jobId        String?
+  creatorId    String?
+  status       String
+  costMicros   BigInt
+  elapsedMs    Int
+  createdAt    DateTime @default(now())
+  @@index([createdAt])
+  @@index([creatorId])
+}
+
+model Exposure {
+  memberId String
+  day      DateTime @db.Date
+  publicId String
+  @@id([memberId, day, publicId])
+  @@index([day])
+}
+
+model SecurityCount {
+  day   DateTime @db.Date
+  code  String
+  count Int
+  @@id([day, code])
+}
+
+model RateCounter {
+  id String @id
+  count Int
+  expiresAt DateTime
+  @@index([expiresAt])
+}
+
+// Sandbox and production use separate databases. Live recipients are bound to a verified member. No keys, onboarding links, personal details or webhook payloads.
+model StripeRecipient {
+  prebound Boolean @default(false)
+  globalCountry String?
+  payoutMethod String?
+  memberId String? @unique
+  handle String?
+  startedAt DateTime?
+  creatorId String   @id
+  platform  String
+  account   String?  @unique
+  ready     Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model StripeCheckout {
+  live Boolean @default(false)
+  taxUsd Int?
+  reviewedBy String?
+  reviewRef String?
+  startedAt DateTime?
+  quoteHash String?
+  campaignId String        @id
+  campaign   CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Restrict)
+  id         String        @unique @default(uuid())
+  platform   String
+  grossUsd   Int
+  session    String?       @unique
+  intent     String?       @unique
+  charge     String?       @unique
+  settlementCurrency String @default("gbp")
+  settledMinor Int?
+  feeMinor Int?
+  grossGbp   Int?
+  feeGbp     Int?
+  blocked    Boolean       @default(false)
+  createdAt  DateTime      @default(now())
+  moves      StripeMove[]
+}
+
+model StripeMove {
+  globalCountry String?
+  globalMethod String?
+  globalSource String?
+  globalConfirmation String?
+  globalGbp Int?
+  id          String         @id
+  campaignId  String
+  checkout    StripeCheckout @relation(fields: [campaignId], references: [campaignId], onDelete: Restrict)
+  itemId      String
+  kind        String
+  usd         Int
+  amount      Int
+  destination String
+  reference   String?        @unique
+  state       String         @default("pending")
+  createdAt   DateTime       @default(now())
+
+  @@index([campaignId, state])
+}
+
+model StripeReceipt {
+  id        String   @id
+  type      String
+  createdAt DateTime @default(now())
+}
+
+// Self-service listings and sandbox orders are independent of whole-dollar campaigns.
+model CreatorStore {
+  id          String   @id @default(cuid())
+  memberId    String   @unique
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Restrict)
+  handle      String   @unique
+  intro       String
+  topics      String
+  offers      Json
+  availableOn DateTime @db.Date
+  through     DateTime @db.Date
+  listed      Boolean  @default(false)
+  reviewStatus String  @default("pending")
+  reviewNote  String?
+  sampleUrl   String?
+  reviewedAt  DateTime?
+  consentAt   DateTime @default(now())
+  version     Int      @default(1)
+  updatedAt   DateTime @updatedAt
+  orders      SmallOrder[]
+  requests    StoreRequest[]
+
+  @@index([listed, through])
+  @@index([reviewStatus, updatedAt])
+}
+
+model SmallOrder {
+  id          String       @id @default(cuid())
+  orderNo     String       @unique
+  requestKey  String       @db.Uuid
+  requestHash String
+  buyerId     String
+  buyer       Member       @relation(fields: [buyerId], references: [id], onDelete: Restrict)
+  storeId     String
+  store       CreatorStore @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  handle      String
+  brand       String
+  brief       String
+  format      String
+  scheduled   DateTime     @db.Date
+  currency    String
+  gross       Int
+  fee         Int
+  paid        Int          @default(0)
+  refunded    Int          @default(0)
+  stage       String       @default("pending")
+  draft       String?
+  link        String?      @unique
+  publishedAt DateTime?
+  caseBy      String?
+  openedAt    DateTime?
+  reply       String?
+  rate        Int?
+  challenged  Boolean      @default(false)
+  version     Int          @default(1)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  events      SmallEvent[]
+  notices     SmallNotice[]
+  invoice     SmallInvoice?
+
+  @@unique([buyerId, requestKey])
+  @@index([buyerId, updatedAt])
+  @@index([storeId, scheduled])
+  @@index([stage, updatedAt])
+}
+
+// Internal simulation only. A document never counts as a payment or advances delivery.
+model SmallInvoice {
+  orderId   String     @id
+  order     SmallOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  number    String     @unique
+  cipher    String
+  createdAt DateTime   @default(now())
+}
+
+model SmallEvent {
+  id        String     @id @default(cuid())
+  orderId   String
+  order     SmallOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  version   Int
+  actor     String
+  action    String
+  note      String
+  paidDelta Int        @default(0)
+  refund    Int        @default(0)
+  createdAt DateTime   @default(now())
+
+  @@unique([orderId, version])
+}
+
+// The audience is resolved through the order. No copies of member details or submitted content.
+model SmallNotice {
+  id          String     @id @default(cuid())
+  orderId     String
+  order       SmallOrder @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  version     Int
+  role        String
+  kind        String
+  task        Boolean
+  availableAt DateTime
+  readAt      DateTime?
+  mail        MailDispatch?
+
+  @@unique([orderId, version, role, kind])
+  @@index([role, readAt, availableAt])
+  @@index([availableAt, id])
+}
+
+// A fresh id is issued on every verification request. Old jobs can never follow a changed inbox.
+model MailSubscription {
+  id          String   @id @default(uuid())
+  memberId    String   @unique
+  member      Member   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  cipher      String
+  verifiedAt  DateTime?
+  expiresAt   DateTime?
+  attempts    Int      @default(0)
+  createdAt   DateTime @default(now())
+  dispatches  MailDispatch[]
+}
+
+model MailDispatch {
+  key             String   @id
+  subscriptionId  String?
+  subscription    MailSubscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull)
+  noticeId        String?  @unique
+  notice          SmallNotice? @relation(fields: [noticeId], references: [id], onDelete: SetNull)
+  kind            String
+  state           String   @default("waiting")
+  availableAt     DateTime
+  attemptedAt     DateTime?
+  createdAt       DateTime @default(now())
+
+  @@index([state, availableAt])
+  @@index([attemptedAt])
+  @@index([subscriptionId, attemptedAt])
+}
+
+model XSubscription {
+  id             String         @id @default(uuid())
+  campaignId     String?        @unique
+  campaign       CampaignOrder? @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creatorId      String?        @unique
+  creator        Creator?       @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  owner          String
+  codeHash       String?        @unique
+  expiresAt      DateTime
+  createdAt      DateTime       @default(now())
+  confirmedAt    DateTime?
+  checkRequested Boolean        @default(false)
+  checkedAt      DateTime?
+  recipient      String
+  recipientHash  String
+  xIdHash        String?
+  automatic      Boolean
+  notices        XNotice[]
+
+  @@index([recipientHash])
+  @@index([xIdHash])
+}
+
+model XNotice {
+  id             String        @id @default(uuid())
+  subscriptionId String
+  subscription   XSubscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  campaignId     String
+  campaign       CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  orderVersion   Int
+  event          String
+  state          String        @default("pending")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@unique([subscriptionId, campaignId, orderVersion])
+  @@index([state, createdAt])
+}
+
+// An actual, unpaid managed request. Store prices are snapshots in minor units.
+// An operator must verify the authorized recipient before it can enter quoting.
+model StoreRequest {
+  campaignId    String @id
+  campaign      CampaignOrder @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  storeId       String
+  store         CreatorStore @relation(fields: [storeId], references: [id], onDelete: Restrict)
+  storeVersion  Int
+  format        String
+  currency      String
+  net           Int
+  gross         Int
+  terms         String
+  createdAt     DateTime @default(now())
+
+  @@index([storeId, createdAt])
+}

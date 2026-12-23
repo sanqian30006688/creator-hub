@@ -1,0 +1,413 @@
+.ds .top,
+.ds main.wrap {
+  width: min(1040px, 91%);
+}
+.ds .top .right {
+  gap: 24px;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.ds .top [aria-current],
+.ds .top a:hover {
+  color: var(--accent);
+}
+.ds main.wrap {
+  padding: 40px 0 88px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ds-title h1 {
+  font-size: 30px;
+  margin-bottom: 7px;
+  font-weight: 700;
+}
+.ds-banner,
+.ds-good,
+.ds-tag {
+  font-size: 13px;
+  border-radius: 9px;
+  color: var(--mint);
+  padding: 10px 14px;
+  background: #16241f;
+  border: 1px solid #273c35;
+}
+.ds-banner {
+  color: #cdbdf8;
+  background: #1c192c;
+  border-color: #37304b;
+}
+.ds-banner i {
+  display: inline-block;
+  vertical-align: middle;
+  background: #b49bff;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 9px;
+}
+.ds-tag {
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.ds-warn {
+  background: #37261c;
+  color: #ffcb91;
+  border-color: #59422a;
+}
+.ds-muted {
+  background: var(--base);
+  color: var(--muted);
+  border-color: var(--line);
+}
+.ds-card,
+.ds-empty,
+.ds-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ds-shop,
+.ds-calc {
+  background: linear-gradient(120deg, #1d1b2c, #161620 74%);
+  border-color: #383049;
+}
+.ds-card h2,
+.ds-empty h2 {
+  font-size: 17px;
+  font-weight: 630;
+}
+.ds small,
+.ds-modal small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.ds-row,
+.ds-identity,
+.ds-pager,
+.ds-tabs,
+.ds-tabs a,
+.ds-prices,
+.ds-order summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ds-row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ds-row > * {
+  min-width: 0;
+}
+.ds-tabs {
+  gap: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.ds-admission {
+  display: grid;
+  gap: 12px;
+  background: #10101abb;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+.ds-admission p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.ds-admission .ds-prices > section {
+  flex: 1 1 180px;
+}
+.ds-rule {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.65;
+  border: 1px solid #584330;
+  border-radius: 12px;
+  background: #251f1a;
+}
+.ds-rule strong {
+  color: #ffcb91;
+}
+.ds-rule small {
+  color: #c5bbaf;
+}
+.ds-rule label.ack {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  color: inherit;
+}
+.ds-rule input {
+  flex: none;
+}
+.ds-review {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.ds-tabs button {
+  background: transparent;
+  border: 0;
+}
+.ds-tabs button,
+.ds-tabs a {
+  padding: 6px 0 14px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  gap: 7px;
+}
+.ds-tabs .selected {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.ds-tabs .link {
+  margin-left: auto;
+}
+.ds-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+.ds-modal.form .ds-fields {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ds-modal p,
+.ds-card p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ds-modal .ds-offer {
+  background: #191924;
+  padding: 16px;
+}
+.ds-modal .ds-offer .ds-fields label:last-child {
+  grid-column: span 2;
+}
+.reviewItem .ack,
+.ds-modal .ack {
+  align-items: flex-start;
+  font-size: 13px;
+}
+.reviewItem .ack input,
+.ds-modal .ack input {
+  margin-top: 4px;
+}
+.ds-modal textarea {
+  min-height: 86px;
+}
+.ds-prices {
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.ds-prices section,
+.ds-breakdown > div {
+  display: grid;
+  gap: 5px;
+}
+.ds-breakdown {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  background: #10101abb;
+  padding: 18px;
+  border-radius: 11px;
+  overflow-wrap: anywhere;
+}
+.ds-breakdown strong {
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+.ds-breakdown > div:last-child strong {
+  color: var(--mint);
+}
+.ds-modal .ds-breakdown {
+  padding: 12px;
+}
+.ds-modal .ds-breakdown strong {
+  font-size: 15px;
+}
+.ds-modal .ds-breakdown small {
+  font-size: 12px;
+}
+.ds-listings {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+  gap: 16px;
+}
+.ds-listings .ds-card p {
+  flex: 1;
+}
+.ds-order details {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.ds-order summary {
+  cursor: pointer;
+  color: var(--accent);
+  list-style: none;
+}
+.ds-order details[open] summary {
+  margin-bottom: 12px;
+}
+.ds-order details[open] svg {
+  transform: rotate(180deg);
+}
+.ds-event {
+  padding: 8px 14px;
+  border-left: 2px solid #494259;
+  margin-top: 12px;
+}
+.ds-event p {
+  margin-top: 5px;
+}
+.ds-highlight {
+  font-size: 14px;
+  background: #211f30;
+  white-space: pre-wrap;
+  color: #d8d0f1;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  padding: 14px;
+}
+.ds-pager,
+.ds-empty {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.ds-empty {
+  min-height: 190px;
+  background: var(--base);
+  border-style: dashed;
+}
+.ds-empty > svg {
+  color: var(--accent);
+}
+.ds-empty p {
+  margin: 0;
+}
+.ds-listings:empty {
+  display: none;
+}
+@media (max-width: 680px) {
+  .ds .top .right {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .ds .ds-home {
+    display: none;
+  }
+  .ds-title {
+    align-items: flex-start;
+    flex-wrap: nowrap;
+  }
+  .ds-title h1 {
+    font-size: 24px;
+  }
+  .ds main.wrap {
+    padding-top: 24px;
+    gap: 16px;
+  }
+  .ds-card,
+  .ds-empty {
+    padding: 16px;
+  }
+  .ds-breakdown {
+    padding: 12px;
+  }
+  .ds-breakdown strong {
+    font-size: 16px;
+  }
+  .ds small,
+  .ds-modal small {
+    font-size: 12px;
+  }
+  .ds-tabs {
+    gap: 13px;
+    font-size: 13px;
+  }
+  .ds-prices {
+    gap: 14px;
+  }
+  .ds .primary,
+  .ds .secondary {
+    padding: 8px 12px;
+  }
+  .ds-modal.panelbody {
+    padding: 16px;
+  }
+  .ds .ds-calc .ds-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ds .ds-title .secondary {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 390px) {
+  .ds-tabs a svg,
+  .ds .logo span {
+    display: none;
+  }
+}
+
+.ds-discovery {
+  display: grid;
+  grid-template-columns: minmax(128px, 1fr) minmax(170px, 3fr) auto auto;
+  gap: 12px;
+  align-items: center;
+}
+.ds-discovery input,
+.ds-discovery select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 670px) {
+  .ds-discovery {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+  }
+  .ds-discovery input {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+}
+.ds-guide {
+  padding: 12px 14px;
+  background: #221f34;
+  border: 1px solid #393251;
+  border-radius: 11px;
+  gap: 8px;
+}
+.ds-guide strong {
+  display: block;
+  color: var(--accent);
+  font-size: 18px;
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.ds-guide .secondary {
+  color: #dfd4ff;
+  background: #342b50;
+  border: 1px solid #574977;
+  padding: 9px 12px;
+}
+.ds-guide > small {
+  flex-basis: 100%;
+  font-size: 12px;
+}

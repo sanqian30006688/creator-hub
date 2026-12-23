@@ -1,0 +1,74 @@
+.finance fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+.finance .balance {
+  background: var(--base);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+.moneyGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+.moneyGrid strong {
+  font-size: 18px;
+  display: block;
+  margin-top: 4px;
+}
+.moneyGrid div:nth-child(5) strong {
+  color: var(--mint);
+}
+.moneyTable {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 14px auto;
+  min-width: 0;
+}
+.moneyTable table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.moneyTable td,
+.moneyTable th {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.moneyTable caption {
+  text-align: left;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.moneyTable tr th:first-child {
+  text-align: left;
+}
+.moneyTable td:nth-child(8) {
+  color: var(--mint);
+}
+.finance small {
+  color: var(--muted);
+}
+.finance .work,
+.finance .line {
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  .moneyGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .finance .pair {
+    grid-template-columns: 1fr;
+  }
+  .finance .balance {
+    padding: 12px;
+  }
+}
